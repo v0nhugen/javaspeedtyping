@@ -46,19 +46,79 @@ public class Main {
 
         typingField.setFont(new Font("Arial", Font.PLAIN, 18));
 
+        // Statistics - Correct and Incorrect characters
+        JLabel correctLabel = new JLabel("Correct: 0");
+        JLabel incorrectLabel = new JLabel("Incorrect: 0");
+
+        typingField.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+
+            private void updateStats() {
+                
+                String targetText = textArea.getText();
+                String typedText = typingField.getText();
+
+                int correctCount = 0;
+                int incorrectCount = 0;
+
+                for (int i = 0; i < typedText.length(); i++) {
+                    if (i < targetText.length() && typedText.charAt(i) == targetText.charAt(i)) {
+                        correctCount++;
+                    } else {
+                        incorrectCount++;
+                    }
+                }
+
+                correctLabel.setText("Correct: " + correctCount);
+                incorrectLabel.setText("Incorrect: " + incorrectCount);
+            }
+            
+            @Override
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                updateStats();
+            }
+
+            @Override
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                updateStats();
+            }
+
+            @Override
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                updateStats();
+            }
+        });
+
         // Start button
         JButton startButton = new JButton("Start");
 
+        // When the start button is clicked, clear the typing field and focus on it
+        startButton.addActionListener(e -> {
+            typingField.setText("");
+            typingField.requestFocus();
+            startButton.setEnabled(false);
+            startButton.setText("Started!");
+        });
+
         // Bottom section
         JPanel bottomPanel = new JPanel(new BorderLayout(10, 10));
+        JPanel statsPanel = new JPanel();
+
+        statsPanel.add(correctLabel);
+        statsPanel.add(incorrectLabel);
 
         bottomPanel.add(typingField, BorderLayout.CENTER);
         bottomPanel.add(startButton, BorderLayout.EAST);
 
+        JPanel southPanel = new JPanel(new BorderLayout());
+
+        southPanel.add(statsPanel, BorderLayout.NORTH);
+        southPanel.add(bottomPanel, BorderLayout.SOUTH);
+        panel.add(southPanel, BorderLayout.SOUTH);
+
         // Add components
         panel.add(titleLabel, BorderLayout.NORTH);
         panel.add(new JScrollPane(textArea), BorderLayout.CENTER);
-        panel.add(bottomPanel, BorderLayout.SOUTH);
+        panel.add(southPanel, BorderLayout.SOUTH);
 
         // Add panel to window
         frame.add(panel);
