@@ -28,7 +28,8 @@ public class TypingGame {
             JLabel incorrectLabel,
             JLabel wpmLabel,
             JLabel accuracyLabel,
-            JButton startButton
+            JButton startButton,
+            JComboBox<String> difficultyLevelButton
     ) {
 
         this.frame = frame;
@@ -45,6 +46,7 @@ public class TypingGame {
 
         createTimer();
         setupStartButton();
+        selectDificultyButton();
     }
 
     private void createTimer() {
@@ -62,7 +64,6 @@ public class TypingGame {
     }
 
     private void setupStartButton() {
-
         startButton.addActionListener(e -> startGame());
     }
 
@@ -89,6 +90,10 @@ public class TypingGame {
 
         timer.start();
     }
+
+    private final JComboBox<String> difficultyLevel;
+
+    public
 
     private void finishGame() {
 
